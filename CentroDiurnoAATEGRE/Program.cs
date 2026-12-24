@@ -174,7 +174,7 @@ if (ejecutarMigracionContrasenas)
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
+    //app.UseHsts();
 }
 app.UseStatusCodePagesWithReExecute("/Home/Error", "?codigo={0}");
 
@@ -197,12 +197,12 @@ app.Use(async (context, next) =>
 app.Use(async (context, next) =>
 {
     // Redirige el dominio sin "www" al dominio canónico (www.aategre.cr).
-    if (string.Equals(context.Request.Host.Host, "aategre.cr", StringComparison.OrdinalIgnoreCase))
-    {
-        var canonicalUrl = $"https://www.aategre.cr{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}";
-        context.Response.Redirect(canonicalUrl, permanent: true);
-        return;
-    }
+    //if (string.Equals(context.Request.Host.Host, "aategre.com", StringComparison.OrdinalIgnoreCase))
+    //{
+    //    var canonicalUrl = $"https://www.aategre.com{context.Request.PathBase}{context.Request.Path}{context.Request.QueryString}";
+    //    context.Response.Redirect(canonicalUrl, permanent: true);
+    //    return;
+    //}
 
     // El panel administrativo y el login nunca deben indexarse.
     var ruta = context.Request.Path;
@@ -220,7 +220,7 @@ app.Use(async (context, next) =>
     }
     await next();
 });
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
 app.UseRateLimiter();
@@ -230,5 +230,4 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
 app.Run();

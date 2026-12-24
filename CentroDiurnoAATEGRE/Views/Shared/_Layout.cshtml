@@ -9,7 +9,7 @@
     var metaDescripcion = ViewData["MetaDescription"] as string
         ?? "AATEGRE Centro Diurno brinda cuidado integral, actividades y calidez humana para adultos mayores en Grecia, Alajuela, Costa Rica.";
     var cspNonce = Context.Items["CspNonce"] as string;
-    var metaUrlBase = (Context.RequestServices.GetRequiredService<IConfiguration>()["PublicBaseUrl"] ?? "https://www.aategre.cr").TrimEnd('/');
+    var metaUrlBase = (Context.RequestServices.GetRequiredService<IConfiguration>()["PublicBaseUrl"] ?? "https://www.aategre.com").TrimEnd('/');
     // Solo las páginas públicas se indexan; panel, formularios, errores y acceso denegado no.
     var rutaControlador = Context.Request.RouteValues["controller"]?.ToString() ?? "";
     var rutaAccion = Context.Request.RouteValues["action"]?.ToString() ?? "";

@@ -11,4 +11,4 @@ Disallow: /CategoriaImagen/
 Disallow: /InformacionInstitucional/
 Disallow: /Home/Dashboard
 
-Sitemap: https://www.aategre.cr/sitemap.xml
+Sitemap: https://www.aategre.com/sitemap.xml
